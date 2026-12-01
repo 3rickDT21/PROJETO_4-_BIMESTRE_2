@@ -5,13 +5,14 @@ from tkinter import ttk, messagebox
 
 def iniciar_gui_ex3(parent=None):
 
-    janela = tk.Toplevel(parent)
-    janela.title("Calculadora de Bases Nitrogenadas")
-    janela.geometry("850x650")
+    janela = tk.Toplevel(parent) if parent else tk.Tk()
+
+    janela.title("Contador de Bases Nitrogenadas")
+    janela.geometry("850x700")
     janela.configure(bg="#1E1E2E")
     janela.resizable(False, False)
 
-    # Cores
+    # CORES
     FUNDO = "#1E1E2E"
     PAINEL = "#313244"
     AZUL = "#89B4FA"
@@ -19,12 +20,12 @@ def iniciar_gui_ex3(parent=None):
     VERDE = "#A6E3A1"
     VERMELHO = "#F38BA8"
 
-    # Estilo
+    # ESTILOS
     style = ttk.Style()
     style.theme_use("clam")
 
     style.configure(
-        "Calcular.TButton",
+        "Acao.TButton",
         background=AZUL,
         foreground=FUNDO,
         font=("Segoe UI", 12, "bold"),
@@ -33,47 +34,47 @@ def iniciar_gui_ex3(parent=None):
     )
 
     style.map(
-        "Calcular.TButton",
+        "Acao.TButton",
         background=[("active", "#B4BEFE")]
     )
 
-    # Título
+    # TÍTULO
     tk.Label(
         janela,
-        text="🧬 BASES NITROGENADAS",
-        font=("Segoe UI", 25, "bold"),
+        text="🧬 CONTADOR DE BASES NITROGENADAS",
+        font=("Segoe UI", 23, "bold"),
         bg=FUNDO,
         fg=AZUL
-    ).pack(pady=(30, 5))
+    ).pack(pady=(25, 5))
 
     tk.Label(
         janela,
-        text="Calculadora de composição genética",
+        text="Contagem e porcentagem das bases nitrogenadas",
         font=("Segoe UI", 12),
         bg=FUNDO,
         fg=TEXTO
-    ).pack(pady=(0, 25))
+    ).pack(pady=(0, 20))
 
-    # Painel de entrada
-    entrada_frame = tk.Frame(
+    # PAINEL DE ENTRADA
+    painel = tk.Frame(
         janela,
         bg=PAINEL,
-        padx=25,
+        padx=35,
         pady=20
     )
 
-    entrada_frame.pack(padx=40, fill="x")
+    painel.pack(fill="x", padx=60)
 
     tk.Label(
-        entrada_frame,
-        text="DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS",
-        font=("Segoe UI", 11, "bold"),
+        painel,
+        text="DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS:",
+        font=("Segoe UI", 12, "bold"),
         bg=PAINEL,
         fg=TEXTO
     ).pack(anchor="w")
 
     entrada = tk.Entry(
-        entrada_frame,
+        painel,
         font=("Consolas", 20, "bold"),
         bg="#45475A",
         fg="white",
@@ -85,214 +86,259 @@ def iniciar_gui_ex3(parent=None):
     entrada.pack(fill="x", pady=15, ipady=10)
 
     tk.Label(
-        entrada_frame,
-        text="Utilize apenas A, T, C e G • Máximo de 10 bases",
-        font=("Segoe UI", 10),
+        painel,
+        text="A = ADENINA    |    T = TIMINA    |    C = CITOSINA    |    G = GUANINA",
+        font=("Consolas", 10, "bold"),
         bg=PAINEL,
-        fg="#A6ADC8"
-    ).pack()
+        fg=AZUL
+    ).pack(pady=5)
 
-    # Painel de resultados
+    tk.Label(
+        painel,
+        text="LIMITE MÁXIMO: 10 BASES",
+        font=("Segoe UI", 10, "bold"),
+        bg=PAINEL,
+        fg=VERMELHO
+    ).pack(pady=5)
+
+    # PAINEL DE RESULTADOS
     resultado_frame = tk.Frame(
         janela,
-        bg=FUNDO,
-        padx=40,
-        pady=20
+        bg=PAINEL,
+        padx=25,
+        pady=15
     )
 
-    resultado_frame.pack(fill="both", expand=True)
+    resultado_frame.pack(fill="x", padx=60, pady=20)
 
     tk.Label(
         resultado_frame,
-        text="RESULTADOS DA ANÁLISE",
-        font=("Segoe UI", 15, "bold"),
-        bg=FUNDO,
-        fg=AZUL
-    ).pack(anchor="w", pady=(0, 15))
+        text="RESULTADO DA CONTAGEM",
+        font=("Segoe UI", 14, "bold"),
+        bg=PAINEL,
+        fg=TEXTO
+    ).pack(pady=(0, 15))
 
-    cores = {
-        "A": "#89B4FA",
-        "T": "#F38BA8",
-        "C": "#A6E3A1",
-        "G": "#FAB387"
-    }
+    # CABEÇALHO DA TABELA
+    tabela = tk.Frame(
+        resultado_frame,
+        bg=PAINEL
+    )
 
-    resultados = {}
+    tabela.pack(fill="x")
 
-    for base in ["A", "T", "C", "G"]:
+    tk.Label(
+        tabela,
+        text="BASE",
+        font=("Segoe UI", 11, "bold"),
+        bg=PAINEL,
+        fg=AZUL,
+        width=12
+    ).grid(row=0, column=0, pady=8)
 
-        linha = tk.Frame(
-            resultado_frame,
-            bg=PAINEL,
-            padx=15,
-            pady=12
-        )
+    tk.Label(
+        tabela,
+        text="QUANTIDADE",
+        font=("Segoe UI", 11, "bold"),
+        bg=PAINEL,
+        fg=AZUL,
+        width=15
+    ).grid(row=0, column=1, pady=8)
 
-        linha.pack(fill="x", pady=6)
+    tk.Label(
+        tabela,
+        text="PORCENTAGEM",
+        font=("Segoe UI", 11, "bold"),
+        bg=PAINEL,
+        fg=AZUL,
+        width=15
+    ).grid(row=0, column=2, pady=8)
 
-        topo = tk.Frame(linha, bg=PAINEL)
-        topo.pack(fill="x")
+    # LINHAS DE RESULTADO
+    linhas = {}
+
+    for i, base in enumerate(["A", "T", "C", "G"], start=1):
 
         tk.Label(
-            topo,
+            tabela,
             text=base,
-            font=("Segoe UI", 17, "bold"),
+            font=("Consolas", 17, "bold"),
             bg=PAINEL,
-            fg=cores[base],
-            width=3
-        ).pack(side="left")
+            fg=VERDE,
+            width=12
+        ).grid(row=i, column=0, pady=8)
 
         quantidade = tk.Label(
-            topo,
-            text="0 ocorrências",
-            font=("Segoe UI", 11),
+            tabela,
+            text="0",
+            font=("Consolas", 16, "bold"),
             bg=PAINEL,
-            fg=TEXTO
+            fg=TEXTO,
+            width=15
         )
 
-        quantidade.pack(side="left", padx=10)
+        quantidade.grid(row=i, column=1, pady=8)
 
         porcentagem = tk.Label(
-            topo,
+            tabela,
             text="0%",
-            font=("Segoe UI", 12, "bold"),
+            font=("Consolas", 16, "bold"),
             bg=PAINEL,
-            fg=cores[base]
+            fg=VERDE,
+            width=15
         )
 
-        porcentagem.pack(side="right")
+        porcentagem.grid(row=i, column=2, pady=8)
 
-        barra_fundo = tk.Frame(
-            linha,
-            bg="#45475A",
-            height=10
-        )
-
-        barra_fundo.pack(fill="x", pady=(10, 0))
-        barra_fundo.pack_propagate(False)
-
-        barra = tk.Frame(
-            barra_fundo,
-            bg=cores[base],
-            width=0
-        )
-
-        barra.pack(side="left", fill="y")
-
-        resultados[base] = {
+        linhas[base] = {
             "quantidade": quantidade,
-            "porcentagem": porcentagem,
-            "barra": barra,
-            "fundo": barra_fundo
+            "porcentagem": porcentagem
         }
 
-    # Função de cálculo
-    def calcular():
+    # TOTAL DE BASES
+    total_label = tk.Label(
+        resultado_frame,
+        text="TOTAL DE BASES: 0/10",
+        font=("Segoe UI", 12, "bold"),
+        bg=PAINEL,
+        fg=AZUL
+    )
+
+    total_label.pack(pady=15)
+
+    # STATUS
+    status = tk.Label(
+        janela,
+        text="Aguardando entrada de dados",
+        font=("Segoe UI", 10),
+        bg=FUNDO,
+        fg="#A6ADC8"
+    )
+
+    status.pack(pady=5)
+
+    # FUNÇÃO DE CONTAGEM
+    def contar():
 
         resp = entrada.get().upper().strip()
 
-        if not resp:
+        if resp == "":
             messagebox.showwarning(
                 "Atenção",
                 "Digite uma sequência de bases nitrogenadas!"
             )
+            entrada.focus_set()
             return
 
         if len(resp) > 10:
             messagebox.showerror(
-                "Erro",
-                "A sequência deve ter no máximo 10 bases!"
+                "Limite excedido",
+                "A sequência deve possuir no máximo 10 bases!"
+            )
+            status.config(
+                text="Limite de 10 bases excedido",
+                fg=VERMELHO
             )
             return
 
-        if any(letra not in "ATCG" for letra in resp):
-            messagebox.showerror(
-                "Erro",
-                "Utilize somente as bases A, T, C e G!"
-            )
-            return
-
-        # Contagem das bases
+        # INICIALIZAÇÃO DAS VARIÁVEIS
         quanA = 0
         quanT = 0
         quanC = 0
         quanG = 0
 
-        porcA = 0
-        porcT = 0
-        porcC = 0
-        porcG = 0
-
+        # CONTAGEM DAS BASES
         for letra in resp:
 
             if letra == "A":
                 quanA += 1
-                porcA += 10
 
             elif letra == "T":
                 quanT += 1
-                porcT += 10
 
             elif letra == "C":
                 quanC += 1
-                porcC += 10
 
             elif letra == "G":
                 quanG += 1
-                porcG += 10
 
-        quantidades = {
-            "A": quanA,
-            "T": quanT,
-            "C": quanC,
-            "G": quanG
+            else:
+                messagebox.showerror(
+                    "Sequência inválida",
+                    f"O caractere '{letra}' não é válido!\n\n"
+                    "Utilize apenas A, T, C e G."
+                )
+
+                status.config(
+                    text="Erro na sequência informada",
+                    fg=VERMELHO
+                )
+
+                entrada.focus_set()
+                return
+
+        # CÁLCULO DAS PORCENTAGENS
+        porcA = quanA * 10
+        porcT = quanT * 10
+        porcC = quanC * 10
+        porcG = quanG * 10
+
+        # ATUALIZAÇÃO DOS RESULTADOS
+        dados = {
+            "A": (quanA, porcA),
+            "T": (quanT, porcT),
+            "C": (quanC, porcC),
+            "G": (quanG, porcG)
         }
 
-        porcentagens = {
-            "A": porcA,
-            "T": porcT,
-            "C": porcC,
-            "G": porcG
-        }
+        for base, valores in dados.items():
 
-        # Atualização dos resultados
-        for base in ["A", "T", "C", "G"]:
+            quantidade, porcentagem = valores
 
-            qtd = quantidades[base]
-            porc = porcentagens[base]
-
-            resultados[base]["quantidade"].config(
-                text=f"{qtd} ocorrências"
+            linhas[base]["quantidade"].config(
+                text=f"{quantidade}/10"
             )
 
-            resultados[base]["porcentagem"].config(
-                text=f"{porc}%"
+            linhas[base]["porcentagem"].config(
+                text=f"{porcentagem}%"
             )
 
-            largura = resultados[base]["fundo"].winfo_width()
+        total_label.config(
+            text=f"TOTAL DE BASES: {len(resp)}/10"
+        )
 
-            resultados[base]["barra"].config(
-                width=int(largura * porc / 100)
-            )
+        status.config(
+            text="Contagem realizada com sucesso!",
+            fg=VERDE
+        )
 
-    # Limpar
+    # FUNÇÃO LIMPAR
     def limpar():
 
         entrada.delete(0, tk.END)
 
-        for base in ["A", "T", "C", "G"]:
+        for base in linhas:
 
-            resultados[base]["quantidade"].config(
-                text="0 ocorrências"
+            linhas[base]["quantidade"].config(
+                text="0"
             )
 
-            resultados[base]["porcentagem"].config(
+            linhas[base]["porcentagem"].config(
                 text="0%"
             )
 
-            resultados[base]["barra"].config(width=0)
+        total_label.config(
+            text="TOTAL DE BASES: 0/10"
+        )
 
-    # Botões
+        status.config(
+            text="Aguardando entrada de dados",
+            fg="#A6ADC8"
+        )
+
+        entrada.focus_set()
+
+    # BOTÕES
     botoes = tk.Frame(
         janela,
         bg=FUNDO
@@ -302,26 +348,31 @@ def iniciar_gui_ex3(parent=None):
 
     ttk.Button(
         botoes,
-        text="CALCULAR",
-        style="Calcular.TButton",
-        command=calcular
+        text="CONTAR BASES",
+        style="Acao.TButton",
+        command=contar
     ).pack(side="left", padx=10)
 
     ttk.Button(
         botoes,
         text="LIMPAR",
-        style="Calcular.TButton",
+        style="Acao.TButton",
         command=limpar
     ).pack(side="left", padx=10)
 
-    tk.Label(
-        janela,
-        text="Projeto de Química • Bases Nitrogenadas",
-        font=("Segoe UI", 9),
-        bg=FUNDO,
-        fg="#6C7086"
-    ).pack(pady=10)
+    # ENTER PARA CONTAR
+    entrada.bind(
+        "<Return>",
+        lambda event: contar()
+    )
+
+    entrada.focus_set()
 
 
 if __name__ == "__main__":
-    iniciar_gui_ex3()
+    raiz = tk.Tk()
+    raiz.withdraw()
+
+    iniciar_gui_ex3(raiz)
+
+    raiz.mainloop()

@@ -18,15 +18,13 @@ def exercicio_3():
 
 
 def exercicio_4():
-    from erick.tabela import iniciar_tabela
-    iniciar_tabela(root)
-
-    print("CALCULADORA MASSA MOLAR")
+    from erick.ex4 import iniciar_gui_ex4
+    iniciar_gui_ex4(root)
 
 
 def exercicio_5():
-    print("DECODIFICADOR DO DIAGRAMA DE PAULING")
-
+    from erick.ex5 import iniciar_gui_ex5
+    iniciar_gui_ex5(root)
 
 def gui():
     global root
