@@ -160,7 +160,7 @@ def gui():
 
     ttk.Button(
         frm,
-        text="BASES NITROGENADAS - Calcular",
+        text="BASES NITROGENADAS\n - Calcular",
         width=26,
         style="Menu.TButton",
         command=exercicio_3

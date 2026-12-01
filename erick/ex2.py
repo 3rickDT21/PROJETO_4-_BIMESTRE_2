@@ -67,7 +67,7 @@ def iniciar_gui_ex2(parent=None):
 
     tk.Label(
         painel,
-        text="DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS:",
+        text="DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS \n PARA RETORNAR UMA SEQUÊNCIA RNA:",
         font=("Segoe UI", 12, "bold"),
         bg=PAINEL,
         fg=TEXTO
@@ -88,7 +88,7 @@ def iniciar_gui_ex2(parent=None):
 
     tk.Label(
         painel,
-        text="A = U     |     U = A     |     C = G     |     G = C",
+        text="A = U     |     T = A     |     C = G     |     G = C",
         font=("Consolas", 12, "bold"),
         bg=PAINEL,
         fg=AZUL
@@ -154,7 +154,7 @@ def iniciar_gui_ex2(parent=None):
             if letra == "A":
                 codigo += "U"
 
-            elif letra == "U":
+            elif letra == "T":
                 codigo += "A"
 
             elif letra == "C":
@@ -162,12 +162,13 @@ def iniciar_gui_ex2(parent=None):
 
             elif letra == "G":
                 codigo += "C"
-
+            
+            
             else:
                 messagebox.showerror(
                     "Sequência inválida",
                     f"O caractere '{letra}' não é uma base nitrogenada válida!\n\n"
-                    "Utilize apenas A, U, C e G."
+                    "Utilize apenas A, T, C e G."
                 )
 
                 resultado.config(

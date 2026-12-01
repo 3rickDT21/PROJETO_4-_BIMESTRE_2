@@ -38,9 +38,19 @@ def iniciar_gui_ex4(parent=None):
     janela = tk.Toplevel(parent) if parent else tk.Tk()
 
     janela.title("Tabela Periódica e Massa Molecular do Erick")
-    janela.geometry("1450x850")
     janela.configure(bg=FUNDO)
     janela.resizable(False, False)
+
+    LARGURA = 1450
+    ALTURA = 850
+
+    # CENTRALIZAR JANELA NA TELA
+    janela.update_idletasks()
+
+    x = (janela.winfo_screenwidth() - LARGURA) // 2
+    y = (janela.winfo_screenheight() - ALTURA) // 2
+
+    janela.geometry(f"{LARGURA}x{ALTURA}+{x}+{y}")
 
     # TÍTULO
     tk.Label(
@@ -65,7 +75,17 @@ def iniciar_gui_ex4(parent=None):
         bg=FUNDO
     )
 
-    area.pack(fill="both", expand=True, padx=12, pady=10)
+    area.pack(
+        fill="both",
+        expand=True,
+        padx=20,
+        pady=10
+    )
+
+    # CONFIGURAÇÃO DAS COLUNAS
+    area.grid_columnconfigure(0, weight=1)
+    area.grid_columnconfigure(1, weight=0)
+    area.grid_rowconfigure(0, weight=1)
 
     # ÁREA DA TABELA
     tabela_frame = tk.Frame(
@@ -73,7 +93,13 @@ def iniciar_gui_ex4(parent=None):
         bg=FUNDO
     )
 
-    tabela_frame.pack(side="left", anchor="n", padx=5)
+    tabela_frame.grid(
+        row=0,
+        column=0,
+        sticky="n",
+        padx=15,
+        pady=10
+    )
 
     # PAINEL LATERAL
     painel = tk.Frame(
@@ -84,8 +110,15 @@ def iniciar_gui_ex4(parent=None):
         pady=15
     )
 
-    painel.pack(side="right", fill="y", padx=5)
-    painel.pack_propagate(False)
+    painel.grid(
+        row=0,
+        column=1,
+        sticky="nsew",
+        padx=15,
+        pady=10
+    )
+
+    painel.grid_propagate(False)
 
     # INFORMAÇÕES DO ELEMENTO
     tk.Label(
@@ -352,8 +385,8 @@ def iniciar_gui_ex4(parent=None):
     ).grid(
         row=0,
         column=0,
-        columnspan=18,
-        pady=8
+        columnspan=19,
+        pady=12
     )
 
     # MONTAGEM DA TABELA PERIÓDICA
@@ -421,9 +454,9 @@ def iniciar_gui_ex4(parent=None):
     legenda.grid(
         row=10,
         column=0,
-        columnspan=18,
+        columnspan=19,
         pady=15,
-        sticky="w"
+        sticky="n"
     )
 
     for nome, cor in CORES.items():
