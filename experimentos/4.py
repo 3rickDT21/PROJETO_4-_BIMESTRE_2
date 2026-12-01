@@ -35,11 +35,12 @@ CORES = {
 }
 
 root = tk.Tk()
+#root.attributes('-fullscreen', True)
 #nome = input("Digite alguma coisa ai cara")
 root.title(f"Tabela Periódica do Erick")
 root.configure(bg="#1e1e1e")
 
-painel = tk.Frame(root, bg="#2d2d2d", padx=20, pady=20, width=260)
+painel = tk.Frame(root, bg="#2d2d2d", padx= 100, pady=20, width=260)
 painel.grid(row=0, column=19, rowspan=10, sticky="ns", padx=10, pady=10)
 painel.grid_propagate(False)
 
@@ -134,4 +135,3 @@ for _, el in df.iterrows():
     btn.grid(row=linha, column=coluna, padx=2, pady=2)
 
 root.mainloop()
-

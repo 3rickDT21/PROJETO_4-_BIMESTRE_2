@@ -45,7 +45,6 @@ while True:
         z = int(entrada)
 
         if z == 0:
-            print("\nPrograma encerrado!")
             break
 
         if z < 1 or z > 118:

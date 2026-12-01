@@ -1,7 +1,6 @@
 def exe1():
-    intro=input("Escolha um número de um a cinco para ver informações ou realizar atividades sobre o DNA\n")
 
-    if intro == "1":
+
         print("BASES NITROGENADAS\n")
         resp=input("DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS:")
         codigo =""
@@ -21,6 +20,5 @@ def exe1():
                 break
         if codigo !="":
             print(codigo)
-
 if __name__ == "__main__":
     exe1()

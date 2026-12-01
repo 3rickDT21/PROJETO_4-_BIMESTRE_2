@@ -11,6 +11,8 @@ import periodictable
 #print(f"Massa atômica: {elemento.mass}")
 #print(f"Densidade: {elemento.density}")
 
+
+
 print("BASES NITROGENADAS\n")
 resp=input("DIGITE UMA SEQUÊNCIA DE BASES NITROGENADAS:").upper()
 codigo =""
@@ -28,9 +30,5 @@ for letra in resp:
             print("SEQUENCIA INVALIDA, DIGITE OUTRAS BASES NITROGENADAS\n")
             codigo ="" 
             break
-
 if codigo !="":
      print(codigo)
-
-
-    
