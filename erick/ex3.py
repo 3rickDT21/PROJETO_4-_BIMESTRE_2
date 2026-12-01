@@ -8,7 +8,24 @@ def iniciar_gui_ex3(parent=None):
     janela = tk.Toplevel(parent) if parent else tk.Tk()
 
     janela.title("Contador de Bases Nitrogenadas")
-    janela.geometry("850x700")
+
+    # DIMENSÕES DA JANELA
+    LARGURA = 850
+    ALTURA = 750
+
+    # CENTRALIZAR A JANELA NA TELA
+    janela.update_idletasks()
+
+    largura_tela = janela.winfo_screenwidth()
+    altura_tela = janela.winfo_screenheight()
+
+    pos_x = (largura_tela - LARGURA) // 2
+    pos_y = (altura_tela - ALTURA) // 2
+
+    janela.geometry(
+        f"{LARGURA}x{ALTURA}+{pos_x}+{pos_y}"
+    )
+
     janela.configure(bg="#1E1E2E")
     janela.resizable(False, False)
 
@@ -109,7 +126,11 @@ def iniciar_gui_ex3(parent=None):
         pady=15
     )
 
-    resultado_frame.pack(fill="x", padx=60, pady=20)
+    resultado_frame.pack(
+        fill="x",
+        padx=60,
+        pady=20
+    )
 
     tk.Label(
         resultado_frame,
@@ -225,7 +246,8 @@ def iniciar_gui_ex3(parent=None):
         if resp == "":
             messagebox.showwarning(
                 "Atenção",
-                "Digite uma sequência de bases nitrogenadas!"
+                "Digite uma sequência de bases nitrogenadas!",
+                parent=janela
             )
             entrada.focus_set()
             return
@@ -233,8 +255,10 @@ def iniciar_gui_ex3(parent=None):
         if len(resp) > 10:
             messagebox.showerror(
                 "Limite excedido",
-                "A sequência deve possuir no máximo 10 bases!"
+                "A sequência deve possuir no máximo 10 bases!",
+                parent=janela
             )
+
             status.config(
                 text="Limite de 10 bases excedido",
                 fg=VERMELHO
@@ -266,7 +290,8 @@ def iniciar_gui_ex3(parent=None):
                 messagebox.showerror(
                     "Sequência inválida",
                     f"O caractere '{letra}' não é válido!\n\n"
-                    "Utilize apenas A, T, C e G."
+                    "Utilize apenas A, T, C e G.",
+                    parent=janela
                 )
 
                 status.config(
@@ -366,10 +391,14 @@ def iniciar_gui_ex3(parent=None):
         lambda event: contar()
     )
 
+    # FOCO INICIAL
     entrada.focus_set()
+
+    return janela
 
 
 if __name__ == "__main__":
+
     raiz = tk.Tk()
     raiz.withdraw()
 

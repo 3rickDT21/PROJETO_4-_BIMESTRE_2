@@ -1,5 +1,4 @@
 
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 
@@ -7,8 +6,25 @@ from tkinter import ttk, messagebox
 def iniciar_gui_ex2(parent=None):
 
     janela = tk.Toplevel(parent)
-    janela.title("Bases Nitrogenadas")
-    janela.geometry("850x600")
+    janela.title("Bases Nitrogenadas - RNA")
+
+    # DIMENSÕES DA JANELA
+    LARGURA = 850
+    ALTURA = 600
+
+    # CENTRALIZAR A JANELA NA TELA
+    janela.update_idletasks()
+
+    largura_tela = janela.winfo_screenwidth()
+    altura_tela = janela.winfo_screenheight()
+
+    pos_x = (largura_tela - LARGURA) // 2
+    pos_y = (altura_tela - ALTURA) // 2
+
+    janela.geometry(
+        f"{LARGURA}x{ALTURA}+{pos_x}+{pos_y}"
+    )
+
     janela.configure(bg="#1E1E2E")
     janela.resizable(False, False)
 
@@ -102,7 +118,11 @@ def iniciar_gui_ex2(parent=None):
         pady=25
     )
 
-    resultado_frame.pack(fill="x", padx=60, pady=25)
+    resultado_frame.pack(
+        fill="x",
+        padx=60,
+        pady=25
+    )
 
     tk.Label(
         resultado_frame,
@@ -142,7 +162,8 @@ def iniciar_gui_ex2(parent=None):
         if resp == "":
             messagebox.showwarning(
                 "Atenção",
-                "Digite uma sequência de bases nitrogenadas!"
+                "Digite uma sequência de bases nitrogenadas!",
+                parent=janela
             )
             entrada.focus_set()
             return
@@ -162,13 +183,13 @@ def iniciar_gui_ex2(parent=None):
 
             elif letra == "G":
                 codigo += "C"
-            
-            
+
             else:
                 messagebox.showerror(
                     "Sequência inválida",
                     f"O caractere '{letra}' não é uma base nitrogenada válida!\n\n"
-                    "Utilize apenas A, T, C e G."
+                    "Utilize apenas A, T, C e G.",
+                    parent=janela
                 )
 
                 resultado.config(
@@ -235,14 +256,22 @@ def iniciar_gui_ex2(parent=None):
     ).pack(side="left", padx=10)
 
     # ENTER PARA CONVERTER
-    entrada.bind("<Return>", lambda event: converter())
+    entrada.bind(
+        "<Return>",
+        lambda event: converter()
+    )
 
     # FOCO INICIAL
     entrada.focus_set()
 
+    return janela
+
 
 if __name__ == "__main__":
+
     raiz = tk.Tk()
     raiz.withdraw()
+
     iniciar_gui_ex2(raiz)
+
     raiz.mainloop()

@@ -701,3 +701,5 @@ def iniciar_gui_ex5(parent=None):
 if __name__ == "__main__":
 
     iniciar_gui_ex5().mainloop()
+
+

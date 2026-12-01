@@ -8,11 +8,11 @@ import periodictable
 
 def iniciar_gui_ex4(parent=None):
 
-    # CARREGAR DADOS DA TABELA PERIÓDICA
+    # CARREGAR DADOS
     df = fetch_table('elements')
     series_df = fetch_table('series').set_index('id')['name'].to_dict()
 
-    # CORES ORIGINAIS DOS ELEMENTOS
+    # CORES DOS ELEMENTOS
     CORES = {
         'Nonmetals': '#a1d99b',
         'Noble gases': '#9ecae1',
@@ -34,17 +34,17 @@ def iniciar_gui_ex4(parent=None):
     AZUL = "#4a90e2"
     VERMELHO = "#fc9272"
 
-    # JANELA PRINCIPAL
+    # JANELA
     janela = tk.Toplevel(parent) if parent else tk.Tk()
 
-    janela.title("Tabela Periódica e Massa Molecular do Erick")
+    janela.title("Tabela Periódica e Massa Molecular")
     janela.configure(bg=FUNDO)
     janela.resizable(False, False)
 
-    LARGURA = 1450
-    ALTURA = 850
+    LARGURA = 1400
+    ALTURA = 780
 
-    # CENTRALIZAR JANELA NA TELA
+    # CENTRALIZAÇÃO AUTOMÁTICA
     janela.update_idletasks()
 
     x = (janela.winfo_screenwidth() - LARGURA) // 2
@@ -59,7 +59,7 @@ def iniciar_gui_ex4(parent=None):
         font=("Arial", 25, "bold"),
         bg=FUNDO,
         fg="#89B4FA"
-    ).pack(pady=(15, 0))
+    ).pack(pady=(12, 2))
 
     tk.Label(
         janela,
@@ -67,55 +67,43 @@ def iniciar_gui_ex4(parent=None):
         font=("Arial", 11),
         bg=FUNDO,
         fg=TEXTO
-    ).pack(pady=(0, 15))
+    ).pack(pady=(0, 12))
 
     # ÁREA PRINCIPAL
-    area = tk.Frame(
-        janela,
-        bg=FUNDO
-    )
+    area = tk.Frame(janela, bg=FUNDO)
+    area.pack(expand=True, padx=20, pady=5)
 
-    area.pack(
-        fill="both",
-        expand=True,
-        padx=20,
-        pady=10
-    )
-
-    # CONFIGURAÇÃO DAS COLUNAS
+    # ORGANIZAÇÃO DAS COLUNAS
     area.grid_columnconfigure(0, weight=1)
     area.grid_columnconfigure(1, weight=0)
-    area.grid_rowconfigure(0, weight=1)
 
-    # ÁREA DA TABELA
-    tabela_frame = tk.Frame(
-        area,
-        bg=FUNDO
-    )
+    # TABELA PERIÓDICA
+    tabela_frame = tk.Frame(area, bg=FUNDO)
 
     tabela_frame.grid(
         row=0,
         column=0,
-        sticky="n",
-        padx=15,
-        pady=10
+        padx=(5, 15),
+        pady=5,
+        sticky="n"
     )
 
     # PAINEL LATERAL
     painel = tk.Frame(
         area,
         bg=PAINEL,
-        width=320,
-        padx=20,
-        pady=15
+        width=310,
+        height=680,
+        padx=18,
+        pady=12
     )
 
     painel.grid(
         row=0,
         column=1,
-        sticky="nsew",
-        padx=15,
-        pady=10
+        padx=5,
+        pady=5,
+        sticky="n"
     )
 
     painel.grid_propagate(False)
@@ -124,30 +112,30 @@ def iniciar_gui_ex4(parent=None):
     tk.Label(
         painel,
         text="INFORMAÇÕES DO ELEMENTO",
-        font=("Arial", 13, "bold"),
+        font=("Arial", 12, "bold"),
         bg=PAINEL,
         fg="#89B4FA"
-    ).pack(pady=(5, 10))
+    ).pack(pady=(3, 5))
 
     lbl_simbolo = tk.Label(
         painel,
         text="?",
-        font=("Arial", 48, "bold"),
+        font=("Arial", 42, "bold"),
         bg=PAINEL,
         fg="white"
     )
 
-    lbl_simbolo.pack(pady=(5, 0))
+    lbl_simbolo.pack(pady=0)
 
     lbl_nome = tk.Label(
         painel,
-        text="Clique em um elemento",
-        font=("Arial", 13, "bold"),
+        text="Selecione um elemento",
+        font=("Arial", 12, "bold"),
         bg=PAINEL,
         fg=TEXTO
     )
 
-    lbl_nome.pack(pady=(0, 15))
+    lbl_nome.pack(pady=(0, 8))
 
     lbl_info = tk.Label(
         painel,
@@ -156,12 +144,12 @@ def iniciar_gui_ex4(parent=None):
         bg=PAINEL,
         fg="white",
         justify="left",
-        wraplength=280
+        wraplength=270
     )
 
     lbl_info.pack(anchor="w")
 
-    # FUNÇÃO PARA MOSTRAR DETALHES
+    # MOSTRAR DETALHES
     def mostrar_detalhes(el):
 
         lbl_simbolo.config(
@@ -201,7 +189,7 @@ def iniciar_gui_ex4(parent=None):
         econf = el.get('econf', 'N/A')
 
         texto = (
-            f"Massa atômica: {massa}\n\n"
+            f"Massa atômica: {massa}\n"
             f"Grupo: {grupo}\n"
             f"Período: {periodo}\n"
             f"Densidade: {densidade}\n"
@@ -216,28 +204,28 @@ def iniciar_gui_ex4(parent=None):
         painel,
         height=2,
         bg="#555555"
-    ).pack(fill="x", pady=15)
+    ).pack(fill="x", pady=10)
 
-    # ÁREA DE CÁLCULO MOLECULAR
+    # CÁLCULO MOLECULAR
     tk.Label(
         painel,
         text="CALCULAR MASSA MOLECULAR",
-        font=("Arial", 12, "bold"),
+        font=("Arial", 11, "bold"),
         bg=PAINEL,
         fg="#89B4FA"
-    ).pack(anchor="w", pady=5)
+    ).pack(anchor="w", pady=4)
 
     tk.Label(
         painel,
         text="Digite uma fórmula química:",
-        font=("Arial", 10),
+        font=("Arial", 9),
         bg=PAINEL,
         fg=TEXTO
-    ).pack(anchor="w", pady=5)
+    ).pack(anchor="w", pady=3)
 
     entrada_mol = tk.Entry(
         painel,
-        font=("Consolas", 15, "bold"),
+        font=("Consolas", 14, "bold"),
         bg=FUNDO,
         fg="white",
         insertbackground="white",
@@ -245,33 +233,32 @@ def iniciar_gui_ex4(parent=None):
         justify="center"
     )
 
-    entrada_mol.pack(fill="x", pady=8, ipady=8)
+    entrada_mol.pack(fill="x", pady=5, ipady=7)
 
     entrada_mol.insert(0, "Ca3(PO4)2")
 
     tk.Label(
         painel,
-        text="Exemplos: H2O | H2CO3\nCa(OH)2 | Ca3(PO4)2",
-        font=("Arial", 9),
+        text="Exemplos: H2O | H2CO3 | Ca(OH)2",
+        font=("Arial", 8),
         bg=PAINEL,
-        fg="#aaaaaa",
-        justify="left"
-    ).pack(anchor="w", pady=5)
+        fg="#aaaaaa"
+    ).pack(anchor="w", pady=3)
 
-    # RESULTADO DO CÁLCULO
+    # RESULTADO
     resultado_frame = tk.Frame(
         painel,
         bg=FUNDO,
-        padx=12,
-        pady=12
+        padx=10,
+        pady=8
     )
 
-    resultado_frame.pack(fill="x", pady=10)
+    resultado_frame.pack(fill="x", pady=8)
 
     tk.Label(
         resultado_frame,
         text="RESULTADO",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 10, "bold"),
         bg=FUNDO,
         fg=TEXTO
     ).pack(anchor="w")
@@ -279,25 +266,27 @@ def iniciar_gui_ex4(parent=None):
     lbl_mol_res = tk.Label(
         resultado_frame,
         text="Aguardando fórmula...",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 10, "bold"),
         bg=FUNDO,
         fg=VERDE,
         justify="left",
-        wraplength=255
+        wraplength=260
     )
 
-    lbl_mol_res.pack(anchor="w", pady=10)
+    lbl_mol_res.pack(anchor="w", pady=5)
 
-    # FUNÇÃO PARA CALCULAR A MOLÉCULA
+    # CALCULAR MOLÉCULA
     def calcular_molecula():
 
         texto_formula = entrada_mol.get().strip()
 
-        if texto_formula == "":
+        if not texto_formula:
+
             messagebox.showwarning(
                 "Atenção",
                 "Digite uma fórmula química!"
             )
+
             entrada_mol.focus_set()
             return
 
@@ -306,10 +295,8 @@ def iniciar_gui_ex4(parent=None):
             mol = periodictable.formula(texto_formula)
 
             composicao = ", ".join(
-                [
-                    f"{el.symbol}: {qtd}"
-                    for el, qtd in mol.atoms.items()
-                ]
+                f"{el.symbol}: {qtd}"
+                for el, qtd in mol.atoms.items()
             )
 
             lbl_mol_res.config(
@@ -324,26 +311,24 @@ def iniciar_gui_ex4(parent=None):
         except Exception:
 
             lbl_mol_res.config(
-                text="Fórmula inválida!\n\nExemplos:\nH2O, H2CO3, Ca(OH)2",
+                text="Fórmula inválida!\nExemplos: H2O, H2CO3, Ca(OH)2",
                 fg=VERMELHO
             )
 
     # BOTÃO CALCULAR
-    btn_calc = tk.Button(
+    tk.Button(
         painel,
         text="CALCULAR MOLÉCULA",
         command=calcular_molecula,
         bg=AZUL,
         fg="white",
-        font=("Arial", 11, "bold"),
+        font=("Arial", 10, "bold"),
         relief="flat",
         cursor="hand2",
-        pady=9
-    )
+        pady=7
+    ).pack(fill="x", pady=3)
 
-    btn_calc.pack(fill="x", pady=5)
-
-    # FUNÇÃO LIMPAR
+    # LIMPAR
     def limpar():
 
         entrada_mol.delete(0, tk.END)
@@ -355,21 +340,18 @@ def iniciar_gui_ex4(parent=None):
 
         entrada_mol.focus_set()
 
-    btn_limpar = tk.Button(
+    tk.Button(
         painel,
         text="LIMPAR",
         command=limpar,
         bg="#555555",
         fg="white",
-        font=("Arial", 10, "bold"),
+        font=("Arial", 9, "bold"),
         relief="flat",
         cursor="hand2",
-        pady=7
-    )
+        pady=6
+    ).pack(fill="x", pady=3)
 
-    btn_limpar.pack(fill="x", pady=5)
-
-    # ENTER PARA CALCULAR
     entrada_mol.bind(
         "<Return>",
         lambda event: calcular_molecula()
@@ -385,11 +367,11 @@ def iniciar_gui_ex4(parent=None):
     ).grid(
         row=0,
         column=0,
-        columnspan=19,
-        pady=12
+        columnspan=18,
+        pady=8
     )
 
-    # MONTAGEM DA TABELA PERIÓDICA
+    # TABELA PERIÓDICA
     for _, el in df.iterrows():
 
         z = int(el['atomic_number'])
@@ -402,13 +384,11 @@ def iniciar_gui_ex4(parent=None):
             else 0
         )
 
-        # POSIÇÃO DOS LANTANÍDEOS
         if 57 <= z <= 71:
 
             linha = 8
             coluna = (z - 57) + 3
 
-        # POSIÇÃO DOS ACTINÍDEOS
         elif 89 <= z <= 103:
 
             linha = 9
@@ -424,7 +404,7 @@ def iniciar_gui_ex4(parent=None):
             '#e0e0e0'
         )
 
-        btn = tk.Button(
+        tk.Button(
             tabela_frame,
             text=f"{z}\n{el['symbol']}",
             width=4,
@@ -436,16 +416,14 @@ def iniciar_gui_ex4(parent=None):
             relief="flat",
             cursor="hand2",
             command=lambda e=el: mostrar_detalhes(e)
-        )
-
-        btn.grid(
+        ).grid(
             row=linha,
             column=coluna,
             padx=2,
-            pady=3
+            pady=2
         )
 
-    # IDENTIFICAÇÃO DAS SÉRIES
+    # LEGENDA EM DUAS COLUNAS
     legenda = tk.Frame(
         tabela_frame,
         bg=FUNDO
@@ -454,33 +432,38 @@ def iniciar_gui_ex4(parent=None):
     legenda.grid(
         row=10,
         column=0,
-        columnspan=19,
-        pady=15,
-        sticky="n"
+        columnspan=18,
+        pady=10
     )
 
-    for nome, cor in CORES.items():
+    for i, (nome, cor) in enumerate(CORES.items()):
+
+        linha = i // 5
+        coluna = i % 5
 
         item = tk.Frame(
             legenda,
             bg=FUNDO
         )
 
-        item.pack(
-            anchor="w",
-            pady=2
+        item.grid(
+            row=linha,
+            column=coluna,
+            padx=5,
+            pady=3,
+            sticky="w"
         )
 
         tk.Label(
             item,
-            text="   ",
+            text="  ",
             bg=cor
-        ).pack(side="left", padx=5)
+        ).pack(side="left", padx=3)
 
         tk.Label(
             item,
             text=nome,
-            font=("Arial", 9),
+            font=("Arial", 7),
             bg=FUNDO,
             fg=TEXTO
         ).pack(side="left")
