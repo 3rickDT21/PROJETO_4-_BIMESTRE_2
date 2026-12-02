@@ -520,7 +520,6 @@ def iniciar_gui_ex4(parent=None):
         projection="3d"
     )
 
-    # CONFIGURAÇÃO INICIAL: FUNDO ESCURO E SEM EIXOS
     eixo_3d.set_facecolor(PAINEL)
     eixo_3d.set_axis_off()
 
@@ -548,7 +547,7 @@ def iniciar_gui_ex4(parent=None):
 
     widget_grafico = tela_grafico.get_tk_widget()
 
-    # REMOVER FUNDO BRANCO DO WIDGET TKINTER
+    # REMOVER FUNDO BRANCO
     widget_grafico.configure(
         bg=PAINEL,
         highlightthickness=0,
